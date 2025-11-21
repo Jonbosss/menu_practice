@@ -30,11 +30,19 @@ def edit_cut():
     edit_cut_frame.pack(fill="both", expand=1)
     my_label = Label(
         edit_cut_frame, text='You Cliked the Edit >>> Cut Menu!').pack()
+    dummy_button = Button(edit_cut_frame, text="Fake!").pack(pady=10)
+    child_label = Label(edit_cut_frame, text=edit_cut_frame.winfo_children())
+    child_label.pack(pady=10)
 
 # Hide all frames
 
 
 def hide_all_frames():
+    # Loop through all the children in a frame in each frame and delete them
+    for widget in file_new_frame.winfo_children():
+        widget.destroy()
+    for widget in edit_cut_frame.winfo_children():
+        widget.destroy()
     file_new_frame.pack_forget()
     edit_cut_frame.pack_forget()
 
